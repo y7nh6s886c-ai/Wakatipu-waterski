@@ -1,1 +1,43 @@
 
+name: Test Queenstown Airport Data
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  airport-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test airport weather
+        run: |
+          python3 - <<'PY'
+          import urllib.request
+          import gzip
+          import xml.etree.ElementTree as ET
+
+          url = "https://aviationweather.gov/data/cache/metars.cache.xml.gz"
+          req = urllib.request.Request(url, headers={"User-Agent": "WakatipuSki/3.0"})
+
+          with urllib.request.urlopen(req, timeout=60) as r:
+              root = ET.fromstring(gzip.decompress(r.read()))
+
+          reports = [m for m in root.iter("METAR") if m.findtext("station_id") == "NZQN"]
+
+          if not reports:
+              raise RuntimeError("No Queenstown observations found")
+
+          m = max(reports, key=lambda x: x.findtext("observation_time") or "")
+
+          for field in ["raw_text", "observation_time", "wind_speed_kt", "wind_gust_kt", "wind_dir_degrees", "temp_c"]:
+              print(field, m.findtext(field))
+
+          speed = m.findtext("wind_speed_kt")
+          if speed is None:
+              raise RuntimeError("Wind speed missing")
+
+          print("Wind km/h:", float(speed) * 1.852)
+          print("PASS: Queenstown Airport data retrieved")
+          PY
+
