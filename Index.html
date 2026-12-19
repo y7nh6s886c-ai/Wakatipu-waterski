@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#173e66">
+<title>Wakatipu Ski</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px;background:linear-gradient(160deg,#173e66,#4388ac,#91c4d8);min-height:100vh;color:white;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:650px;margin:auto}
+h1{font-size:36px;letter-spacing:-1.5px;margin:8px 0}
+h2{font-size:18px}
+small{opacity:.8}
+.card{background:#ffffff24;backdrop-filter:blur(20px);border:1px solid #ffffff30;border-radius:24px;padding:18px;margin:14px 0}
+.big{font-size:46px;font-weight:300}
+select,button,input{font:inherit;color:white;background:#ffffff25;border:1px solid #ffffff40;border-radius:12px;padding:12px;width:100%;margin:5px 0}
+option{color:#183c58}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff30;gap:8px}
+.green{color:#a9ffc4}
+.amber{color:#ffe294}
+.red{color:#ffb5b5}
+.hours{display:flex;overflow-x:auto;gap:18px;padding:10px 0}
+.hour{text-align:center;min-width:70px}
+.bar{width:14px;background:#bceaff;border-radius:8px;margin:auto}
+</style>
+</head>
+<body>
+<main>
+<small>LAKE WAKATIPU · NEW ZEALAND</small>
+<h1>Wakatipu Ski</h1>
+<div class="card">
+<small>BEST FORECAST LOCATION</small>
+<div id="best" class="big">Loading…</div>
+<div id="summary"></div>
+</div>
+<div class="card">
+🦄 <b>Lemon Sprinkle Cinnamon Unicorn</b>
+<p id="guide">Checking wind forecasts…</p>
+</div>
+<div class="card">
+<h2>Forecast settings</h2>
+<select id="model" onchange="load()">
+<option value="best_match">Automatic forecast</option>
+<option value="ecmwf_ifs">European ECMWF</option>
+<option value="ncep_gfs_seamless">American GFS</option>
+<option value="icon_global">German ICON</option>
+</select>
+<input type="date" id="day" onchange="render()">
+<select id="hour" onchange="render()"></select>
+<button onclick="load()">Refresh forecasts</button>
+</div>
+<div class="card">
+<h2>Location rankings</h2>
+<small>Wind · Gusts · Direction · Air temperature</small>
+<div id="rank"></div>
+</div>
+<div class="card">
+<h2>Hourly wind forecast</h2>
+<select id="spot" onchange="render()"></select>
+<div id="hours" class="hours"></div>
+</div>
+<div class="card">
+<h2>Seven-day outlook</h2>
+<div id="week"></div>
+</div>
+<small>Forecasts: Open-Meteo. Indicative wind ratings only. Local shelter, waves and actual lake conditions may differ. Always check conditions before launching.</small>
+</main>
+<script>
+const spots=[
+["Bob’s Cove",-45.054,168.544],
+["Seven Mile",-45.055,168.590],
+["Wilson Bay",-45.055,168.570],
+["Queenstown Bay",-45.036,168.659],
+["Kelvin Heights",-45.057,168.696],
+["Frankton Arm",-45.032,168.722],
+["Sunshine Bay",-45.044,168.632]
+];
+const $=id=>document.getElementById(id);
+let data=[];
+const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Pacific/Auckland",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+$("day").value=today;
+for(let i=0;i<24;i++){
+$("hour").add(new Option(String(i).padStart(2,"0")+":00",i));
+}
+$("hour").value="8";
+spots.forEach((s,i)=>$("spot").add(new Option(s[0],i)));
+function direction(d){
+return ["N","NE","E","SE","S","SW","W","NW"][Math.round(d/45)%8];
+}
+function score(w,g){return w+0.5*g}
+function rating(w,g){
+return w<=8&&g<=15?["Calm","green"]:
+w<=15&&g<=25?["Marginal","amber"]:
+["Windy","red"];
+}
+async function load(){
+$("best").textContent="Loading…";
+try{
+const q=new URLSearchParams({
+latitude:spots.map(s=>s[1]).join(","),
+longitude:spots.map(s=>s[2]).join(","),
+hourly:"wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m",
+timezone:"Pacific/Auckland",
+forecast_days:"7",
+wind_speed_unit:"kmh",
+models:$("model").value
+});
+const r=await fetch("https://api.open-meteo.com/v1/forecast?"+q);
+if(!r.ok)throw Error("Forecast unavailable");
+data=await r.json();
+if(!Array.isArray(data))throw Error("Invalid forecast");
+render();
+}catch(e){
+data=[];
+$("best").textContent="Unavailable";
+$("summary").textContent="";
+$("guide").textContent="Forecast unavailable. Try refreshing.";
+["rank","hours","week"].forEach(id=>$(id).innerHTML="");
+}
+}
+function entries(time){
+return data.map((d,i)=>{
+const h=d.hourly,j=h.time.indexOf(time);
+if(j<0||h.wind_speed_10m[j]==null||h.wind_gusts_10m[j]==null)return null;
+return {name:spots[i][0],w:h.wind_speed_10m[j],g:h.wind_gusts_10m[j],d:h.wind_direction_10m[j],t:h.temperature_2m[j]};
+}).filter(Boolean).sort((a,b)=>score(a.w,a.g)-score(b.w,b.g));
+}
+function render(){
+if(!data.length)return;
+const day=$("day").value;
+const time=day+"T"+String($("hour").value).padStart(2,"0")+":00";
+const rows=entries(time);
+if(!rows.length){
+$("best").textContent="No forecast";
+$("summary").textContent="";
+$("guide").textContent="Choose a date within the forecast.";
+["rank","hours","week"].forEach(id=>$(id).innerHTML="");
+return;
+}
+const b=rows[0],r=rating(b.w,b.g);
+$("best").textContent=b.name;
+$("summary").innerHTML=`<span class="${r[1]}">${r[0]}</span> · ${b.w} km/h wind · ${b.g} km/h gusts`;
+$("guide").textContent=`${b.name} has the lowest combined wind and gust forecast for your selected time. Air temperature is ${b.t}°C. Check the lake before launching.`;
+$("rank").innerHTML=rows.map(a=>{
+const r=rating(a.w,a.g);
+return `<div class="row"><div><b>${a.name}</b><br><small>${direction(a.d)} · ${a.t}°C</small></div><div>${a.w} / ${a.g} km/h<br><small class="${r[1]}">${r[0]}</small></div></div>`;
+}).join("");
+const h=data[Number($("spot").value)].hourly;
+$("hours").innerHTML=h.time.map((t,i)=>{
+if(!t.startsWith(day)||h.wind_speed_10m[i]==null)return "";
+const w=h.wind_speed_10m[i],g=h.wind_gusts_10m[i],r=rating(w,g);
+return `<div class="hour">${t.slice(11)}<div class="bar" style="height:${Math.min(100,w*3+4)}px"></div><b class="${r[1]}">${w}</b><br><small>Gust ${g}<br>${direction(h.wind_direction_10m[i])}<br>${h.temperature_2m[i]}°C</small></div>`;
+}).join("");
+const days=[...new Set(h.time.map(t=>t.slice(0,10)))];
+$("week").innerHTML=days.map(d=>{
+let all=[];
+for(let i=6;i<=20;i++){
+entries(d+"T"+String(i).padStart(2,"0")+":00").forEach(a=>all.push({...a,hour:i}));
+}
+all.sort((a,b)=>score(a.w,a.g)-score(b.w,b.g));
+if(!all.length)return "";
+const a=all[0],r=rating(a.w,a.g);
+return `<div class="row"><div><b>${new Date(d+"T12:00:00").toLocaleDateString("en-NZ",{weekday:"short",day:"numeric",month:"short"})}</b><br><small>${a.name} · ${a.hour}:00</small></div><div class="${r[1]}">${a.w} km/h<br><small>Gust ${a.g}</small></div></div>`;
+}).join("");
+}
+load();
+</script>
+</body>
+</html>
