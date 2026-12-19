@@ -1,172 +1,1153 @@
 
+
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#173e66">
+
+<meta name="theme-color" content="#102d49">
+
 <title>Wakatipu Ski</title>
+
 <style>
+
 *{box-sizing:border-box}
-body{margin:0;padding:24px 16px;background:linear-gradient(160deg,#173e66,#4388ac,#91c4d8);min-height:100vh;color:white;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
-main{max-width:650px;margin:auto}
-h1{font-size:36px;letter-spacing:-1.5px;margin:8px 0}
-h2{font-size:18px}
-small{opacity:.8}
-.card{background:#ffffff24;backdrop-filter:blur(20px);border:1px solid #ffffff30;border-radius:24px;padding:18px;margin:14px 0}
-.big{font-size:46px;font-weight:300}
-select,button,input{font:inherit;color:white;background:#ffffff25;border:1px solid #ffffff40;border-radius:12px;padding:12px;width:100%;margin:5px 0}
-option{color:#183c58}
-.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff30;gap:8px}
-.green{color:#a9ffc4}
-.amber{color:#ffe294}
-.red{color:#ffb5b5}
-.hours{display:flex;overflow-x:auto;gap:18px;padding:10px 0}
-.hour{text-align:center;min-width:70px}
-.bar{width:14px;background:#bceaff;border-radius:8px;margin:auto}
+
+:root{color-scheme:dark}
+
+body{
+
+margin:0;
+
+min-height:100vh;
+
+background:linear-gradient(155deg,#102d49,#28648b,#6a9eb5);
+
+background-attachment:fixed;
+
+color:#fff;
+
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+padding:24px 16px 50px;
+
+}
+
+main{max-width:760px;margin:auto}
+
+h1{font-size:36px;letter-spacing:-1.6px;margin:8px 0}
+
+h2{font-size:19px;margin:0 0 14px}
+
+p{line-height:1.5}
+
+small,.muted{opacity:.8;font-size:12px}
+
+header{display:flex;align-items:center;justify-content:space-between}
+
+button,input,select{
+
+font:inherit;color:white;
+
+background:#ffffff20;
+
+border:1px solid #ffffff35;
+
+border-radius:14px;
+
+padding:12px;
+
+}
+
+button{cursor:pointer}
+
+option{background:#173e66}
+
+.card{
+
+background:#ffffff18;
+
+border:1px solid #ffffff26;
+
+border-radius:24px;
+
+padding:18px;
+
+margin:16px 0;
+
+backdrop-filter:blur(20px);
+
+}
+
+.controls{display:flex;gap:8px;margin:16px 0}
+
+.controls>*{flex:1;min-width:0}
+
+.carousel{
+
+display:flex;
+
+overflow-x:auto;
+
+scroll-snap-type:x mandatory;
+
+gap:12px;
+
+scrollbar-width:none;
+
+}
+
+.carousel::-webkit-scrollbar{display:none}
+
+.hero{
+
+flex:0 0 94%;
+
+scroll-snap-align:center;
+
+border-radius:28px;
+
+padding:22px;
+
+min-height:290px;
+
+border:1px solid #ffffff40;
+
+box-shadow:0 10px 24px #0002;
+
+}
+
+.excellent{background:#126443}
+
+.good{background:#477b32}
+
+.marginal{background:#96600d}
+
+.poor{background:#a42d3d}
+
+.unknown{background:#526477}
+
+.hero h2{font-size:28px;letter-spacing:-.8px;margin:14px 0}
+
+.wind{font-size:64px;font-weight:250;letter-spacing:-4px}
+
+.unit{font-size:18px;letter-spacing:0}
+
+.status{font-weight:750;font-size:14px;letter-spacing:1.2px}
+
+.details{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:8px;
+
+margin-top:20px;
+
+}
+
+.details div{
+
+background:#0002;
+
+padding:12px 8px;
+
+border-radius:14px;
+
+text-align:center;
+
+}
+
+.details strong{display:block;font-size:20px;margin-top:6px}
+
+.dots{display:flex;justify-content:center;gap:7px;margin:14px}
+
+.dot{width:8px;height:8px;border-radius:50%;background:#ffffff55;padding:0;border:0}
+
+.dot.active{background:white}
+
+.row{
+
+display:flex;align-items:center;
+
+justify-content:space-between;
+
+gap:12px;padding:13px 0;
+
+border-bottom:1px solid #ffffff20;
+
+}
+
+.row:last-child{border:0}
+
+.pill{
+
+display:inline-block;
+
+padding:7px 10px;
+
+border-radius:9px;
+
+font-size:11px;
+
+font-weight:700;
+
+}
+
+.hours{
+
+display:flex;
+
+overflow-x:auto;
+
+gap:10px;
+
+padding-bottom:8px;
+
+}
+
+.hour{
+
+flex:0 0 77px;
+
+text-align:center;
+
+padding:10px 4px;
+
+border-radius:14px;
+
+}
+
+.hour strong{font-size:22px}
+
+.barspace{
+
+height:105px;
+
+display:flex;
+
+align-items:flex-end;
+
+justify-content:center;
+
+margin:8px 0;
+
+}
+
+.bar{
+
+width:19px;
+
+border-radius:6px;
+
+background:#ffffffaa;
+
+}
+
+.source{
+
+display:block;
+
+color:white;
+
+text-decoration:none;
+
+padding:14px;
+
+border-radius:16px;
+
+background:#ffffff12;
+
+margin:9px 0;
+
+}
+
+.source strong{display:block;margin-bottom:5px}
+
+.source span{font-size:12px;opacity:.8}
+
+.camera{
+
+display:block;
+
+background:linear-gradient(135deg,#234d6c,#17344d);
+
+padding:20px;
+
+border-radius:18px;
+
+color:white;
+
+text-decoration:none;
+
+margin:10px 0;
+
+}
+
+.camera strong{display:block;font-size:17px;margin:8px 0}
+
+.legend{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:8px;
+
+}
+
+.legend div{padding:10px;border-radius:10px;font-size:12px}
+
+.model{font-size:13px}
+
+.error{background:#783642;padding:14px;border-radius:12px}
+
+footer{font-size:12px;opacity:.8;line-height:1.6}
+
 </style>
+
 </head>
+
 <body>
+
 <main>
-<small>LAKE WAKATIPU · NEW ZEALAND</small>
+
+<header>
+
+<div>
+
+<small>LAKE WAKATIPU · NZ</small>
+
 <h1>Wakatipu Ski</h1>
-<div class="card">
-<small>BEST FORECAST LOCATION</small>
-<div id="best" class="big">Loading…</div>
-<div id="summary"></div>
+
 </div>
-<div class="card">
-🦄 <b>Lemon Sprinkle Cinnamon Unicorn</b>
-<p id="guide">Checking wind forecasts…</p>
+
+<button onclick="load()">↻ Refresh</button>
+
+</header>
+
+<div id="updated" class="muted">Loading forecasts…</div>
+
+<div class="controls">
+
+<input type="date" id="day" onchange="render(true)">
+
+<select id="hour" onchange="render(true)"></select>
+
 </div>
-<div class="card">
-<h2>Forecast settings</h2>
-<select id="model" onchange="load()">
-<option value="best_match">Automatic forecast</option>
-<option value="ecmwf_ifs">European ECMWF</option>
-<option value="ncep_gfs_seamless">American GFS</option>
-<option value="icon_global">German ICON</option>
-</select>
-<input type="date" id="day" onchange="render()">
-<select id="hour" onchange="render()"></select>
-<button onclick="load()">Refresh forecasts</button>
+
+<div id="error"></div>
+
+<div id="heroes" class="carousel"></div>
+
+<div id="dots" class="dots"></div>
+
+<div class="muted" style="text-align:center">
+
+Swipe left or right to compare locations
+
 </div>
-<div class="card">
+
+<section class="card">
+
+<h2>🦄 Lemon Sprinkle Cinnamon Unicorn</h2>
+
+<p id="guide">Checking wind conditions…</p>
+
+</section>
+
+<section class="card">
+
 <h2>Location rankings</h2>
-<small>Wind · Gusts · Direction · Air temperature</small>
-<div id="rank"></div>
-</div>
-<div class="card">
-<h2>Hourly wind forecast</h2>
-<select id="spot" onchange="render()"></select>
+
+<small>Lowest combined wind and gust forecast first</small>
+
+<div id="rankings"></div>
+
+</section>
+
+<section class="card">
+
+<h2 id="hourTitle">Hourly wind forecast</h2>
+
 <div id="hours" class="hours"></div>
-</div>
-<div class="card">
+
+<small>Wind and gusts in km/h · Local NZ time</small>
+
+</section>
+
+<section class="card">
+
+<h2>Forecast model comparison</h2>
+
+<div id="models"></div>
+
+<p class="muted">
+
+Agreement measures consistency between models, not guaranteed forecast accuracy.
+
+</p>
+
+</section>
+
+<section class="card">
+
 <h2>Seven-day outlook</h2>
+
+<small>Best forecast location and hour each day, 6am–8pm</small>
+
 <div id="week"></div>
+
+</section>
+
+<section class="card">
+
+<h2>Live wind observations</h2>
+
+<p class="muted">
+
+Check actual measured wind before launching. These links open the original live sources. Station readings are not yet included in the forecast ranking.
+
+</p>
+
+<a class="source" href="https://www.zephyrapp.nz/" target="_blank" rel="noopener">
+
+<strong>Zephyr ↗</strong>
+
+<span>Live local wind stations, gusts and direction</span>
+
+</a>
+
+<a class="source" href="https://windwatch.co.nz/queenstown" target="_blank" rel="noopener">
+
+<strong>WindWatch Queenstown ↗</strong>
+
+<span>Local lakeside and surrounding wind stations</span>
+
+</a>
+
+<a class="source" href="https://www.queenstownairport.co.nz/webcams-weather/" target="_blank" rel="noopener">
+
+<strong>Queenstown Airport ↗</strong>
+
+<span>Airport weather and lake-facing webcams</span>
+
+</a>
+
+<a class="source" href="https://aviationweather.gov/api/data/metar?ids=NZQN&amp;format=raw" target="_blank" rel="noopener">
+
+<strong>Queenstown Airport METAR ↗</strong>
+
+<span>Latest aviation weather observation · Wind normally in knots</span>
+
+</a>
+
+<a class="source" href="https://www.windfinder.com/report/queenstown_lake_wakatipu" target="_blank" rel="noopener">
+
+<strong>Windfinder ↗</strong>
+
+<span>Queenstown wind observations and reports</span>
+
+</a>
+
+<a class="source" href="https://www.metservice.com/" target="_blank" rel="noopener">
+
+<strong>MetService ↗</strong>
+
+<span>Official NZ weather forecasts and warnings</span>
+
+</a>
+
+<a class="source" href="https://www.predictwind.com/" target="_blank" rel="noopener">
+
+<strong>PredictWind ↗</strong>
+
+<span>Additional marine weather forecasts</span>
+
+</a>
+
+</section>
+
+<section class="card">
+
+<h2>Lake webcams</h2>
+
+<small>Open the original camera to check current water conditions.</small>
+
+<a class="camera" href="https://www.queenstownairport.co.nz/webcams-weather/" target="_blank" rel="noopener">
+
+📹
+
+<strong>Frankton Arm · Airport West ↗</strong>
+
+<small>Lake-facing airport webcam</small>
+
+</a>
+
+<a class="camera" href="https://www.queenstownairport.co.nz/webcams-weather/" target="_blank" rel="noopener">
+
+📹
+
+<strong>Airport · Runway 05 ↗</strong>
+
+<small>Additional western lake perspective</small>
+
+</a>
+
+<a class="camera" href="https://www.earthcam.com/cams/newzealand/queenstown/" target="_blank" rel="noopener">
+
+📹
+
+<strong>Queenstown Bay · EarthCam ↗</strong>
+
+<small>Queenstown waterfront and wider lake</small>
+
+</a>
+
+<a class="camera" href="https://www.meteoblue.com/en/weather/webcams/queenstown_new-zealand_6204696" target="_blank" rel="noopener">
+
+📹
+
+<strong>Kelvin Heights & Queenstown Hill ↗</strong>
+
+<small>Regional webcam directory</small>
+
+</a>
+
+<a class="camera" href="https://opencam.live/cameras/new-zealand/queenstown" target="_blank" rel="noopener">
+
+📹
+
+<strong>Western lake webcam directory ↗</strong>
+
+<small>Look for Mt Nicholas and other regional cameras</small>
+
+</a>
+
+<a class="camera" href="https://www.queenstown.com/webcams/embed" target="_blank" rel="noopener">
+
+📹
+
+<strong>Coronet Peak panorama ↗</strong>
+
+<small>Wider Wakatipu Basin</small>
+
+</a>
+
+</section>
+
+<section class="card">
+
+<h2>Water-ski conditions guide</h2>
+
+<div class="legend">
+
+<div class="excellent">EXCELLENT<br>Wind ≤ 5 · Gusts ≤ 10</div>
+
+<div class="good">GOOD<br>Wind ≤ 10 · Gusts ≤ 16</div>
+
+<div class="marginal">MARGINAL<br>Wind ≤ 15 · Gusts ≤ 25</div>
+
+<div class="poor">POOR<br>Above marginal limits</div>
+
 </div>
-<small>Forecasts: Open-Meteo. Indicative wind ratings only. Local shelter, waves and actual lake conditions may differ. Always check conditions before launching.</small>
+
+<p class="muted">
+
+All speeds in km/h. Ratings are provisional skiing comfort estimates, not boating safety assessments.
+
+</p>
+
+</section>
+
+<footer>
+
+Wakatipu Ski 2.0<br>
+
+Forecast data: <a style="color:white" href="https://open-meteo.com/">Open-Meteo</a>.<br>
+
+Location coordinates are approximate. Forecast grids may not resolve individual bays. Local shelter, fetch, waves and live observations are not yet included in the ranking. Always inspect actual lake conditions before launching.
+
+</footer>
+
 </main>
+
 <script>
+
 const spots=[
-["Bob’s Cove",-45.054,168.544],
-["Seven Mile",-45.055,168.590],
-["Wilson Bay",-45.055,168.570],
-["Queenstown Bay",-45.036,168.659],
-["Kelvin Heights",-45.057,168.696],
-["Frankton Arm",-45.032,168.722],
-["Sunshine Bay",-45.044,168.632]
+
+{name:"Bob’s Cove",lat:-45.054,lon:168.544},
+
+{name:"Seven Mile",lat:-45.055,lon:168.590},
+
+{name:"Wilson Bay",lat:-45.055,lon:168.570},
+
+{name:"Queenstown Bay",lat:-45.036,lon:168.659},
+
+{name:"Kelvin Heights",lat:-45.057,lon:168.696},
+
+{name:"Frankton Arm",lat:-45.032,lon:168.722},
+
+{name:"Sunshine Bay",lat:-45.044,lon:168.632}
+
 ];
+
+const models=[
+
+{id:"ecmwf_ifs",name:"ECMWF · Europe"},
+
+{id:"ncep_gfs_seamless",name:"GFS · USA"},
+
+{id:"icon_global",name:"ICON · Germany"}
+
+];
+
 const $=id=>document.getElementById(id);
-let data=[];
-const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Pacific/Auckland",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-$("day").value=today;
-for(let i=0;i<24;i++){
-$("hour").add(new Option(String(i).padStart(2,"0")+":00",i));
-}
-$("hour").value="8";
-spots.forEach((s,i)=>$("spot").add(new Option(s[0],i)));
-function direction(d){
-return ["N","NE","E","SE","S","SW","W","NW"][Math.round(d/45)%8];
-}
-function score(w,g){return w+0.5*g}
-function rating(w,g){
-return w<=8&&g<=15?["Calm","green"]:
-w<=15&&g<=25?["Marginal","amber"]:
-["Windy","red"];
-}
-async function load(){
-$("best").textContent="Loading…";
-try{
-const q=new URLSearchParams({
-latitude:spots.map(s=>s[1]).join(","),
-longitude:spots.map(s=>s[2]).join(","),
-hourly:"wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m",
-timezone:"Pacific/Auckland",
-forecast_days:"7",
-wind_speed_unit:"kmh",
-models:$("model").value
+
+let forecasts=[];
+
+let selected=0;
+
+let ordered=[];
+
+let busy=false;
+
+let rendering=false;
+
+const fmt=new Intl.DateTimeFormat("en-CA",{
+
+timeZone:"Pacific/Auckland",
+
+year:"numeric",month:"2-digit",day:"2-digit"
+
 });
+
+const parts=fmt.formatToParts(new Date());
+
+const part=k=>parts.find(p=>p.type===k).value;
+
+const today=part("year")+"-"+part("month")+"-"+part("day");
+
+$("day").value=today;
+
+$("day").min=today;
+
+for(let i=0;i<24;i++){
+
+$("hour").add(new Option(String(i).padStart(2,"0")+":00",i));
+
+}
+
+$("hour").value=new Intl.DateTimeFormat("en-GB",{
+
+timeZone:"Pacific/Auckland",hour:"2-digit",hourCycle:"h23"
+
+}).format(new Date()).replace(/^0/,"");
+
+function timeKey(day,h){
+
+return day+"T"+String(h).padStart(2,"0")+":00";
+
+}
+
+function avg(a){
+
+return a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
+
+}
+
+function direction(d){
+
+if(d==null)return "—";
+
+return ["N","NE","E","SE","S","SW","W","NW"][Math.round(d/45)%8];
+
+}
+
+function meanDirection(a){
+
+if(!a.length)return null;
+
+const x=avg(a.map(d=>Math.cos(d*Math.PI/180)));
+
+const y=avg(a.map(d=>Math.sin(d*Math.PI/180)));
+
+if(Math.hypot(x,y)<0.2)return null;
+
+return (Math.atan2(y,x)*180/Math.PI+360)%360;
+
+}
+
+function rating(w,g){
+
+if(w==null||g==null)return "unknown";
+
+if(w<=5&&g<=10)return "excellent";
+
+if(w<=10&&g<=16)return "good";
+
+if(w<=15&&g<=25)return "marginal";
+
+return "poor";
+
+}
+
+function label(r){
+
+return r.charAt(0).toUpperCase()+r.slice(1);
+
+}
+
+function num(v){
+
+return v==null?"—":Math.round(v);
+
+}
+
+async function fetchModel(m){
+
+const q=new URLSearchParams({
+
+latitude:spots.map(s=>s.lat).join(","),
+
+longitude:spots.map(s=>s.lon).join(","),
+
+hourly:"wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m",
+
+timezone:"Pacific/Auckland",
+
+forecast_days:"7",
+
+wind_speed_unit:"kmh",
+
+models:m.id
+
+});
+
 const r=await fetch("https://api.open-meteo.com/v1/forecast?"+q);
-if(!r.ok)throw Error("Forecast unavailable");
-data=await r.json();
-if(!Array.isArray(data))throw Error("Invalid forecast");
-render();
-}catch(e){
-data=[];
-$("best").textContent="Unavailable";
-$("summary").textContent="";
-$("guide").textContent="Forecast unavailable. Try refreshing.";
-["rank","hours","week"].forEach(id=>$(id).innerHTML="");
+
+if(!r.ok)throw new Error(m.name+" unavailable");
+
+const d=await r.json();
+
+if(!Array.isArray(d)||d.length!==spots.length){
+
+throw new Error("Incomplete forecast");
+
 }
+
+return {model:m,data:d};
+
 }
-function entries(time){
-return data.map((d,i)=>{
-const h=d.hourly,j=h.time.indexOf(time);
-if(j<0||h.wind_speed_10m[j]==null||h.wind_gusts_10m[j]==null)return null;
-return {name:spots[i][0],w:h.wind_speed_10m[j],g:h.wind_gusts_10m[j],d:h.wind_direction_10m[j],t:h.temperature_2m[j]};
-}).filter(Boolean).sort((a,b)=>score(a.w,a.g)-score(b.w,b.g));
+
+async function load(){
+
+if(busy)return;
+
+busy=true;
+
+$("updated").textContent="Updating forecasts…";
+
+$("error").innerHTML="";
+
+const results=await Promise.allSettled(models.map(fetchModel));
+
+const good=results.filter(r=>r.status==="fulfilled").map(r=>r.value);
+
+if(good.length){
+
+forecasts=good;
+
+$("updated").textContent="Updated "+new Date().toLocaleTimeString("en-NZ",{
+
+timeZone:"Pacific/Auckland",
+
+hour:"2-digit",minute:"2-digit"
+
+})+" · "+good.length+" of "+models.length+" models";
+
+const times=good[0].data[0].hourly.time;
+
+$("day").max=times[times.length-1].slice(0,10);
+
+if(good.length<models.length){
+
+$("error").innerHTML='<p class="error">Some forecast models are unavailable. Rankings use the remaining models.</p>';
+
 }
-function render(){
-if(!data.length)return;
+
+render(true);
+
+}else{
+
+$("updated").textContent="Forecast update failed";
+
+$("error").innerHTML='<p class="error">Unable to retrieve forecasts. Any existing figures are from an earlier update. Try Refresh.</p>';
+
+}
+
+busy=false;
+
+}
+
+function at(i,time){
+
+const values=[];
+
+forecasts.forEach(f=>{
+
+const h=f.data[i].hourly;
+
+const j=h.time.indexOf(time);
+
+if(j<0)return;
+
+const w=h.wind_speed_10m[j];
+
+const g=h.wind_gusts_10m[j];
+
+if(!Number.isFinite(w)||!Number.isFinite(g))return;
+
+values.push({
+
+name:f.model.name,
+
+w,g,
+
+d:h.wind_direction_10m[j],
+
+t:h.temperature_2m[j]
+
+});
+
+});
+
+if(!values.length)return null;
+
+const w=avg(values.map(v=>v.w));
+
+const g=avg(values.map(v=>v.g));
+
+const spread=Math.max(...values.map(v=>v.w))-Math.min(...values.map(v=>v.w));
+
+const gustSpread=Math.max(...values.map(v=>v.g))-Math.min(...values.map(v=>v.g));
+
+const agreement=values.length<2?"Insufficient":
+
+spread<=4&&gustSpread<=6?"High":
+
+spread<=8&&gustSpread<=12?"Medium":"Low";
+
+return {
+
+i,name:spots[i].name,w,g,
+
+d:meanDirection(values.map(v=>v.d).filter(Number.isFinite)),
+
+t:avg(values.map(v=>v.t).filter(Number.isFinite)),
+
+agreement,values,
+
+score:w+0.5*g,
+
+rating:rating(w,g)
+
+};
+
+}
+
+function ranked(time){
+
+return spots.map((s,i)=>at(i,time))
+
+.filter(Boolean).sort((a,b)=>a.score-b.score);
+
+}
+
+function render(reset){
+
+if(!forecasts.length)return;
+
 const day=$("day").value;
-const time=day+"T"+String($("hour").value).padStart(2,"0")+":00";
-const rows=entries(time);
-if(!rows.length){
-$("best").textContent="No forecast";
-$("summary").textContent="";
-$("guide").textContent="Choose a date within the forecast.";
-["rank","hours","week"].forEach(id=>$(id).innerHTML="");
+
+const time=timeKey(day,$("hour").value);
+
+ordered=ranked(time);
+
+if(!ordered.length){
+
+$("guide").textContent="No forecast for this time. Select another date.";
+
+["heroes","dots","rankings","hours","models","week"].forEach(id=>$(id).innerHTML="");
+
 return;
+
 }
-const b=rows[0],r=rating(b.w,b.g);
-$("best").textContent=b.name;
-$("summary").innerHTML=`<span class="${r[1]}">${r[0]}</span> · ${b.w} km/h wind · ${b.g} km/h gusts`;
-$("guide").textContent=`${b.name} has the lowest combined wind and gust forecast for your selected time. Air temperature is ${b.t}°C. Check the lake before launching.`;
-$("rank").innerHTML=rows.map(a=>{
-const r=rating(a.w,a.g);
-return `<div class="row"><div><b>${a.name}</b><br><small>${direction(a.d)} · ${a.t}°C</small></div><div>${a.w} / ${a.g} km/h<br><small class="${r[1]}">${r[0]}</small></div></div>`;
-}).join("");
-const h=data[Number($("spot").value)].hourly;
-$("hours").innerHTML=h.time.map((t,i)=>{
-if(!t.startsWith(day)||h.wind_speed_10m[i]==null)return "";
-const w=h.wind_speed_10m[i],g=h.wind_gusts_10m[i],r=rating(w,g);
-return `<div class="hour">${t.slice(11)}<div class="bar" style="height:${Math.min(100,w*3+4)}px"></div><b class="${r[1]}">${w}</b><br><small>Gust ${g}<br>${direction(h.wind_direction_10m[i])}<br>${h.temperature_2m[i]}°C</small></div>`;
-}).join("");
-const days=[...new Set(h.time.map(t=>t.slice(0,10)))];
-$("week").innerHTML=days.map(d=>{
-let all=[];
-for(let i=6;i<=20;i++){
-entries(d+"T"+String(i).padStart(2,"0")+":00").forEach(a=>all.push({...a,hour:i}));
+
+if(reset||!ordered.some(a=>a.i===selected)){
+
+selected=ordered[0].i;
+
 }
-all.sort((a,b)=>score(a.w,a.g)-score(b.w,b.g));
-if(!all.length)return "";
-const a=all[0],r=rating(a.w,a.g);
-return `<div class="row"><div><b>${new Date(d+"T12:00:00").toLocaleDateString("en-NZ",{weekday:"short",day:"numeric",month:"short"})}</b><br><small>${a.name} · ${a.hour}:00</small></div><div class="${r[1]}">${a.w} km/h<br><small>Gust ${a.g}</small></div></div>`;
-}).join("");
+
+rendering=true;
+
+$("heroes").innerHTML=ordered.map((a,j)=>`
+
+<article class="hero ${a.rating}">
+
+<small>${j===0?"★ BEST FORECAST LOCATION":"RANK "+(j+1)} · ${j+1} OF ${ordered.length}</small>
+
+<h2>${a.name}</h2>
+
+<div class="status">${a.rating.toUpperCase()}</div>
+
+<div class="wind">${num(a.w)} <span class="unit">km/h</span></div>
+
+<small>FORECAST WIND SPEED</small>
+
+<div class="details">
+
+<div><small>GUSTS</small><strong>${num(a.g)}</strong><small>km/h</small></div>
+
+<div><small>DIRECTION</small><strong>${direction(a.d)}</strong><small>Wind from</small></div>
+
+<div><small>AIR TEMP</small><strong>${num(a.t)}°</strong><small>Celsius</small></div>
+
+</div>
+
+<p class="muted">Model agreement: ${a.agreement}</p>
+
+</article>
+
+`).join("");
+
+$("dots").innerHTML=ordered.map((a,j)=>`
+
+<button aria-label="${a.name}" class="dot ${a.i===selected?"active":""}" onclick="choose(${j})"></button>
+
+`).join("");
+
+$("rankings").innerHTML=ordered.map((a,j)=>`
+
+<div class="row" onclick="choose(${j})" style="cursor:pointer">
+
+<div><strong>${j+1}. ${a.name}</strong><br>
+
+<small>${direction(a.d)} · ${num(a.t)}°C</small></div>
+
+<div style="text-align:right">
+
+<strong>${num(a.w)} / ${num(a.g)}</strong>
+
+<small>km/h</small><br>
+
+<span class="pill ${a.rating}">${label(a.rating)}</span>
+
+</div>
+
+</div>
+
+`).join("");
+
+const index=ordered.findIndex(a=>a.i===selected);
+
+const child=$("heroes").children[index];
+
+if(child)$("heroes").scrollLeft=child.offsetLeft-$("heroes").children[0].offsetLeft;
+
+rendering=false;
+
+renderDetails();
+
+renderWeek();
+
 }
+
+function choose(j){
+
+if(!ordered[j])return;
+
+selected=ordered[j].i;
+
+const child=$("heroes").children[j];
+
+$("heroes").scrollTo({
+
+left:child.offsetLeft-$("heroes").children[0].offsetLeft,
+
+behavior:"smooth"
+
+});
+
+renderDetails();
+
+}
+
+$("heroes").addEventListener("scroll",()=>{
+
+if(rendering||!ordered.length)return;
+
+const children=[...$("heroes").children];
+
+const left=$("heroes").scrollLeft;
+
+const first=children[0].offsetLeft;
+
+let nearest=0;
+
+children.forEach((c,j)=>{
+
+if(Math.abs(c.offsetLeft-first-left)<
+
+Math.abs(children[nearest].offsetLeft-first-left))nearest=j;
+
+});
+
+if(ordered[nearest]&&selected!==ordered[nearest].i){
+
+selected=ordered[nearest].i;
+
+renderDetails();
+
+}
+
+},{passive:true});
+
+function renderDetails(){
+
+const day=$("day").value;
+
+const a=ordered.find(a=>a.i===selected);
+
+if(!a)return;
+
+[...$("dots").children].forEach((d,j)=>{
+
+d.classList.toggle("active",ordered[j].i===selected);
+
+});
+
+$("hourTitle").textContent=a.name+" · Hourly wind";
+
+const best=ordered[0];
+
+$("guide").textContent=
+
+best.name+" has the lowest combined wind and gust forecast at the selected time. "+
+
+a.name+" is rated "+label(a.rating).toLowerCase()+
+
+", with "+num(a.w)+" km/h wind and gusts of "+num(a.g)+
+
+" km/h. Model agreement: "+a.agreement.toLowerCase()+
+
+". Check live wind and the water before launching.";
+
+$("hours").innerHTML=Array.from({length:24},(_,h)=>{
+
+const v=at(selected,timeKey(day,h));
+
+if(!v)return "";
+
+return `<div class="hour ${v.rating}">
+
+<small>${String(h).padStart(2,"0")}:00</small>
+
+<div class="barspace"><div class="bar" style="height:${Math.min(105,v.w*4+5)}px"></div></div>
+
+<strong>${num(v.w)}</strong><br>
+
+<small>Gust ${num(v.g)}<br>${direction(v.d)}<br>${num(v.t)}°C</small>
+
+</div>`;
+
+}).join("");
+
+$("models").innerHTML=a.values.map(v=>`
+
+<div class="row model">
+
+<div>${v.name}<br><small>${direction(v.d)}</small></div>
+
+<div>${num(v.w)} wind<br><small>${num(v.g)} gusts · km/h</small></div>
+
+</div>
+
+`).join("")+
+
+`<p>Model agreement: <strong>${a.agreement}</strong></p>`;
+
+}
+
+function renderWeek(){
+
+const days=[...new Set(forecasts[0].data[0].hourly.time.map(t=>t.slice(0,10)))];
+
+$("week").innerHTML=days.map(day=>{
+
+let best=null;
+
+for(let h=6;h<=20;h++){
+
+const r=ranked(timeKey(day,h))[0];
+
+if(r&&(!best||r.score<best.score))best={...r,h};
+
+}
+
+if(!best)return "";
+
+const date=new Date(day+"T12:00:00").toLocaleDateString("en-NZ",{
+
+weekday:"short",day:"numeric",month:"short"
+
+});
+
+return `<div class="row">
+
+<div><strong>${date}</strong><br>
+
+<small>${best.name} · ${String(best.h).padStart(2,"0")}:00</small><br>
+
+<small>${num(best.t)}°C · ${direction(best.d)}</small></div>
+
+<div style="text-align:right">
+
+<strong>${num(best.w)} km/h</strong><br>
+
+<small>Gust ${num(best.g)}</small><br>
+
+<span class="pill ${best.rating}">${label(best.rating)}</span>
+
+</div>
+
+</div>`;
+
+}).join("");
+
+}
+
 load();
+
+setInterval(load,15*60*1000);
+
+document.addEventListener("visibilitychange",()=>{
+
+if(!document.hidden)load();
+
+});
+
 </script>
+
 </body>
+
 </html>
