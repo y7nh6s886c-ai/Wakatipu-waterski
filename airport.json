@@ -2,10 +2,10 @@
   "station": "NZQN",
   "name": "Queenstown Airport",
   "source": "NOAA Aviation Weather Center",
-  "observation_time": "2026-12-23T10:00:00.000Z",
-  "wind_kmh": 29.6,
+  "observation_time": "2026-12-23T10:30:00.000Z",
+  "wind_kmh": 22.2,
   "gust_kmh": null,
   "direction": 230.0,
-  "temperature": 18.0,
-  "raw_metar": "METAR NZQN 231000Z AUTO 23016KT 9999 NCD 18/07 Q1011"
+  "temperature": 17.0,
+  "raw_metar": "METAR NZQN 231030Z AUTO 23012KT 9999 NCD 17/08 Q1011"
 }
